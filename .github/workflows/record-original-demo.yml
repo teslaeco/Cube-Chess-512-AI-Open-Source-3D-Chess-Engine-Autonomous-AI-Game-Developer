@@ -31,7 +31,7 @@ jobs:
           sudo apt-get install -y ffmpeg
           ffmpeg -version | head -n 1
       - name: Record genuine first 30 seconds
-        run: xvfb-run -a node scripts/record-original-demo.mjs
+        run: xvfb-run -a -s '-screen 0 1280x720x24' node scripts/record-original-demo.mjs
       - name: Verify MP4
         run: |
           test -s recordings/Cube_Chess_512_AI_Original_Start_Demo.mp4
