@@ -1,0 +1,38 @@
+name: Record authentic Cube Chess startup demo
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - scripts/record-original-demo.mjs
+      - .github/workflows/record-original-demo.yml
+permissions:
+  contents: read
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      GALLIUM_DRIVER: llvmpipe
+      VITE_SUPABASE_URL: https://oiezgikconcyjvdeshdh.supabase.co
+      VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --prefer-offline --no-audit
+      - run: npx playwright install --with-deps chromium
+      - name: Record genuine first 30 seconds
+        run: xvfb-run -a node scripts/record-original-demo.mjs
+      - name: Verify MP4
+        run: |
+          test -s recordings/Cube_Chess_512_AI_Original_Start_Demo.mp4
+          ffprobe -v error -show_entries format=duration -of default=nw=1 recordings/Cube_Chess_512_AI_Original_Start_Demo.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Cube-Chess-512-Original-Start-Demo-MP4
+          path: recordings/Cube_Chess_512_AI_Original_Start_Demo.mp4
+          retention-days: 30
