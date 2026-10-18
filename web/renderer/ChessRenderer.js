@@ -81,7 +81,7 @@ export class ChessRenderer {
   }
 
   applyPresentation(state) {
-    this.boardRenderer.setLevels(state.levels, state.activeLevel);
+    this.boardRenderer.setLevels(state.levels, state.activeLevel, { demo: state.appState === "demo" });
     this.boardRenderer.setHighlights(state.selectedSquare, state.legalTargets);
     this.pieceRenderer.sync(state.pieces, state.capturedPieces, state.lastMove);
     this.pieceRenderer.setSelected(state.selectedPieceId);
@@ -130,7 +130,11 @@ export class ChessRenderer {
   }
 
   executeAutomatedMove(move) {
-    const executed = executeAutomatedMovePreservingLevel(this.presentation, move);
+    // In attract mode the showcase board follows each destination layer. In a
+    // real match preserve the manually chosen player view as before.
+    const executed = this.presentation.appState === "demo"
+      ? this.presentation.executeMove(move, { allowBusy: true })
+      : executeAutomatedMovePreservingLevel(this.presentation, move);
     if (executed) this.refresh();
     return executed;
   }

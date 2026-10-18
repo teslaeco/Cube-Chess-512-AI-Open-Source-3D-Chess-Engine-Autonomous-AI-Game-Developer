@@ -36,6 +36,7 @@ export class AttractModeController {
       const score = (move) => {
         const piece = pieces.get(move.pieceId);
         return (
+          (move.to.z !== move.from.z ? 160 : 0) +
           (piece?.type === wantedType ? 100 : 0) +
           (move.kind === "capture" ? 45 : 0) +
           (move.to.z > move.from.z ? 30 : 0) +

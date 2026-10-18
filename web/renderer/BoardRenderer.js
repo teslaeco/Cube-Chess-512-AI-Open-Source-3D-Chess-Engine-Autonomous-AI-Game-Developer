@@ -123,20 +123,25 @@ export class BoardRenderer {
     this.resources.push(...materials, wireMaterial);
   }
 
-  setLevels(levels, activeLevel) {
+  setLevels(levels, activeLevel, { demo = false } = {}) {
     this.activeLevel = activeLevel;
     for (const level of levels) {
       const group = this.levelGroups.get(level.index);
-      group.visible = level.visible;
+      group.visible = level.visible || (demo && level.index === 0);
       const active = level.index === activeLevel;
+      // The demo always shows the physical base at level 1A while a second
+      // highlighted board travels to the destination level of each move.
+      const fixedBase = demo && level.index === 0;
       const opacity = active
         ? this.visualTheme.activeOpacity
-        : Math.min(0.10, visibleLayerOpacity(level.index, activeLevel) * 0.36);
+        : fixedBase
+          ? this.visualTheme.activeOpacity
+          : Math.min(0.10, visibleLayerOpacity(level.index, activeLevel) * 0.36);
       for (const material of this.levelMaterials.get(level.index)) {
         material.opacity = opacity;
         material.depthWrite = false;
       }
-      this.wireMaterials.get(level.index).opacity = active ? 0.085 : Math.min(0.018, opacity * 0.22);
+      this.wireMaterials.get(level.index).opacity = (active || (demo && level.index === 0)) ? 0.085 : Math.min(0.018, opacity * 0.22);
       group.renderOrder = active ? 10 : level.index;
     }
   }
