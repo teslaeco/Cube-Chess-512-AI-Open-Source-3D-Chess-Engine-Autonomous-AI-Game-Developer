@@ -79,6 +79,7 @@ try {
     "-c:v","libx264","-preset","veryfast","-crf","21",
     "-pix_fmt","yuv420p","-movflags","+faststart",output
   ],{stdio:"inherit",timeout:180000});
+  if(result.error)throw new Error("ffmpeg spawn error: "+result.error.message);
   if(result.status!==0)throw new Error("ffmpeg failed: "+result.status);
   console.log("Original Cube Chess MP4 recorded: "+output);
   await context.close();
