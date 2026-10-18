@@ -51,6 +51,7 @@ export class ChessRenderer {
       () => this.presentation.canHumanInteract(),
     );
     this.lastFollowedMove = null;
+    this.demoIntroLevel = null;
     this.applyPresentation(state);
     this.resize = this.resize.bind(this);
     this.resizeObserver = new ResizeObserver(this.resize);
@@ -81,14 +82,22 @@ export class ChessRenderer {
   }
 
   applyPresentation(state) {
-    this.boardRenderer.setLevels(state.levels, state.activeLevel, { demo: state.appState === "demo" });
+    const demo = state.appState === "demo";
+    const moving = demo && state.lastMove && this.pieceRenderer.animations.get(state.lastMove.pieceId);
+    const level = demo && this.demoIntroLevel != null
+      ? this.demoIntroLevel
+      : moving && moving.elapsed < moving.duration * 0.48
+        ? state.lastMove.from.z
+        : state.activeLevel;
+    this.boardRenderer.setLevels(state.levels, level, { demo });
     this.boardRenderer.setHighlights(state.selectedSquare, state.legalTargets);
     this.pieceRenderer.sync(state.pieces, state.capturedPieces, state.lastMove);
     this.pieceRenderer.setSelected(state.selectedPieceId);
     this.pieceRenderer.setLevelVisibility(state.levels);
     if (state.lastMove?.sequence != null && state.lastMove.sequence !== this.lastFollowedMove) {
       this.lastFollowedMove = state.lastMove.sequence;
-      this.cameraController.followSquare(state.lastMove.to);
+      if (state.appState === "demo") this.cameraController.followLevel(state.lastMove.to.z);
+      else this.cameraController.followSquare(state.lastMove.to);
     }
     this.onStateChange(this.presentation.snapshot());
   }
@@ -110,6 +119,7 @@ export class ChessRenderer {
         this.presentation.gameConfig.labLedColorSettings,
     });
     this.lastFollowedMove = null;
+    this.demoIntroLevel = null;
     this.refresh();
     this.cameraController.activeLayerView(this.presentation.activeLevel, true);
   }
@@ -125,13 +135,21 @@ export class ChessRenderer {
         this.presentation.gameConfig.labLedColorSettings,
     });
     this.lastFollowedMove = null;
+    this.demoIntroLevel = 0;
     this.refresh();
     this.cameraController.fitBoard(false);
+  }
+
+  setDemoLevel(level) {
+    if (this.presentation.appState !== "demo") return;
+    this.demoIntroLevel = level;
+    this.refresh();
   }
 
   executeAutomatedMove(move) {
     // In attract mode the showcase board follows each destination layer. In a
     // real match preserve the manually chosen player view as before.
+    if (this.presentation.appState === "demo") this.demoIntroLevel = null;
     const executed = this.presentation.appState === "demo"
       ? this.presentation.executeMove(move, { allowBusy: true })
       : executeAutomatedMovePreservingLevel(this.presentation, move);
@@ -244,6 +262,16 @@ export class ChessRenderer {
     const delta = Math.min(0.05, Math.max(0, (time - this.lastFrameTime) / 1000));
     this.lastFrameTime = time;
     this.pieceRenderer.update(delta);
+    // The mobile showcase board changes in sync with the moving piece.
+    if (this.presentation.appState === "demo" && this.demoIntroLevel == null &&
+        this.presentation.lastMove?.from.z !== this.presentation.lastMove?.to.z) {
+      const move = this.presentation.lastMove;
+      const anim = this.pieceRenderer.animations.get(move.pieceId);
+      const visibleLevel = anim && anim.elapsed < anim.duration * 0.48 ? move.from.z : move.to.z;
+      if (this.boardRenderer.activeLevel !== visibleLevel) {
+        this.boardRenderer.setLevels(this.presentation.levels, visibleLevel, { demo: true });
+      }
+    }
     this.cameraController.update();
     this.sceneController.render(this.cameraController.camera);
     this.scheduleNextFrame();
