@@ -1,5 +1,7 @@
 const DEMO_LOOP_MS = 60_000;
 const DEMO_MOVE_MS = 1_350;
+const INTRO_LEVEL_MS = 280;
+const INTRO_LEVELS = 8;
 const SHOWCASE_TYPES = ["pawn", "knight", "bishop", "rook", "queen", "king"];
 
 export class AttractModeController {
@@ -7,6 +9,8 @@ export class AttractModeController {
     this.presentation = presentation;
     this.renderer = renderer;
     this.timer = null;
+    this.introTimer = null;
+    this.introLevel = 0;
     this.startedAt = 0;
     this.showcaseIndex = 0;
     this.tick = this.tick.bind(this);
@@ -17,15 +21,26 @@ export class AttractModeController {
     this.renderer.startDemo();
     this.startedAt = performance.now();
     this.showcaseIndex = 0;
-    this.timer = window.setInterval(this.tick, DEMO_MOVE_MS);
+    // Showcase all eight elevations before automated chess begins.
+    this.introLevel = 0;
+    this.introTimer = window.setInterval(() => {
+      if (document.hidden) return;
+      this.introLevel += 1;
+      if (this.introLevel < INTRO_LEVELS) {
+        this.renderer.setDemoLevel(this.introLevel);
+      } else {
+        window.clearInterval(this.introTimer);
+        this.introTimer = null;
+        this.startedAt = performance.now();
+        this.timer = window.setInterval(this.tick, DEMO_MOVE_MS);
+      }
+    }, INTRO_LEVEL_MS);
   }
 
   tick() {
     if (document.hidden || this.presentation.busy) return;
     if (performance.now() - this.startedAt >= DEMO_LOOP_MS || this.presentation.status.kind !== "active") {
-      this.renderer.startDemo();
-      this.startedAt = performance.now();
-      this.showcaseIndex = 0;
+      this.start();
       return;
     }
     const moves = this.presentation.getLegalMovesForSide();
@@ -50,7 +65,9 @@ export class AttractModeController {
 
   stop() {
     if (this.timer != null) window.clearInterval(this.timer);
+    if (this.introTimer != null) window.clearInterval(this.introTimer);
     this.timer = null;
+    this.introTimer = null;
   }
 
   dispose() {
