@@ -41,19 +41,43 @@ try {
     app.attractMode.start();
   });
   await page.waitForTimeout(400);
-  const started=Date.now();
-  for(let i=0;i<seconds*fps;i++){
-    const scheduled=started+Math.round(i*1000/fps);
-    const remaining=scheduled-Date.now();
-    if(remaining>0)await page.waitForTimeout(remaining);
-    const filename=join(temp,"frame_"+String(i).padStart(5,"0")+".jpg");
-    await writeFile(filename,await page.screenshot({type:"jpeg",quality:82,timeout:30000}));
-    if(i%48===0)console.log("Original demo frame "+i+"/"+(seconds*fps));
-  }
+  // Record the original Three.js render directly from the live game canvas.
+  // Avoid repeated page.screenshot(), which times out under software WebGL.
+  const downloadPromise=page.waitForEvent("download",{timeout:120000});
+  const startedCapture=await page.evaluate(({seconds,fps}) => {
+    const canvas=document.querySelector("canvas.game-canvas");
+    if(!canvas)throw new Error("Original WebGL canvas missing");
+    if(typeof canvas.captureStream!=="function")throw new Error("Canvas stream unsupported");
+    const preferred=["video/webm;codecs=vp8","video/webm"];
+    const mimeType=preferred.find(type=>MediaRecorder.isTypeSupported(type));
+    if(!mimeType)throw new Error("MediaRecorder WebM unavailable");
+    const stream=canvas.captureStream(fps);
+    const recorder=new MediaRecorder(stream,{mimeType,videoBitsPerSecond:5000000});
+    const chunks=[];
+    recorder.ondataavailable=(event)=>{if(event.data.size)chunks.push(event.data);};
+    recorder.onerror=(event)=>console.error("MediaRecorder error",event.error);
+    recorder.onstop=()=>{
+      const blob=new Blob(chunks,{type:mimeType});
+      const a=document.createElement("a");
+      a.href=URL.createObjectURL(blob);
+      a.download="Cube_Chess_512_AI_Original_Start_Demo.webm";
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},20000);
+      stream.getTracks().forEach(track=>track.stop());
+    };
+    recorder.start(1000);
+    setTimeout(()=>recorder.stop(),seconds*1000);
+    return {mimeType};
+  },{seconds,fps});
+  console.log("Capturing original WebGL game via",startedCapture.mimeType);
+  const download=await downloadPromise;
+  const webm=join(temp,"original-demo.webm");
+  await download.saveAs(webm);
   const result=spawnSync("ffmpeg",[
-    "-y","-v","error","-framerate",String(fps),"-i",join(temp,"frame_%05d.jpg"),
+    "-y","-v","error","-i",webm,
     "-c:v","libx264","-preset","veryfast","-crf","21",
-    "-pix_fmt","yuv420p","-movflags","+faststart","-t",String(seconds),output
+    "-pix_fmt","yuv420p","-movflags","+faststart",output
   ],{stdio:"inherit",timeout:180000});
   if(result.status!==0)throw new Error("ffmpeg failed: "+result.status);
   console.log("Original Cube Chess MP4 recorded: "+output);
