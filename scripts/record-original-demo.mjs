@@ -1,5 +1,5 @@
 import { chromium } from "@playwright/test";
-import { spawn, spawnSync } from "node:child_process";
+import { spawn } from "node:child_process";
 import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
@@ -25,7 +25,7 @@ try {
   if(!available)throw new Error("Cube Chess Vite server unavailable");
   browser=await chromium.launch({
     headless:!process.env.DISPLAY,
-    args:["--enable-webgl","--use-gl=angle","--use-angle=swiftshader","--enable-unsafe-swiftshader","--disable-gpu-sandbox"]
+    args:["--enable-webgl","--use-gl=angle","--use-angle=swiftshader","--enable-unsafe-swiftshader","--disable-gpu-sandbox","--kiosk","--window-position=0,0","--window-size=1280,720"]
   });
   const context=await browser.newContext({
     viewport:{width:1280,height:720},deviceScaleFactor:1,locale:"en-US",reducedMotion:"no-preference"
@@ -41,46 +41,36 @@ try {
     app.attractMode.start();
   });
   await page.waitForTimeout(400);
-  // Record the original Three.js render directly from the live game canvas.
-  // Avoid repeated page.screenshot(), which times out under software WebGL.
-  const downloadPromise=page.waitForEvent("download",{timeout:120000});
-  const startedCapture=await page.evaluate(({seconds,fps}) => {
-    const canvas=document.querySelector("canvas.game-canvas");
-    if(!canvas)throw new Error("Original WebGL canvas missing");
-    if(typeof canvas.captureStream!=="function")throw new Error("Canvas stream unsupported");
-    const preferred=["video/webm;codecs=vp8","video/webm"];
-    const mimeType=preferred.find(type=>MediaRecorder.isTypeSupported(type));
-    if(!mimeType)throw new Error("MediaRecorder WebM unavailable");
-    const stream=canvas.captureStream(fps);
-    const recorder=new MediaRecorder(stream,{mimeType,videoBitsPerSecond:5000000});
-    const chunks=[];
-    recorder.ondataavailable=(event)=>{if(event.data.size)chunks.push(event.data);};
-    recorder.onerror=(event)=>console.error("MediaRecorder error",event.error);
-    recorder.onstop=()=>{
-      const blob=new Blob(chunks,{type:mimeType});
-      const a=document.createElement("a");
-      a.href=URL.createObjectURL(blob);
-      a.download="Cube_Chess_512_AI_Original_Start_Demo.webm";
-      document.body.appendChild(a);
-      a.click();
-      setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},20000);
-      stream.getTracks().forEach(track=>track.stop());
-    };
-    recorder.start(1000);
-    setTimeout(()=>recorder.stop(),seconds*1000);
-    return {mimeType};
-  },{seconds,fps});
-  console.log("Capturing original WebGL game via",startedCapture.mimeType);
-  const download=await downloadPromise;
-  const webm=join(temp,"original-demo.webm");
-  await download.saveAs(webm);
-  const result=spawnSync("ffmpeg",[
-    "-y","-v","error","-i",webm,
-    "-c:v","libx264","-preset","veryfast","-crf","21",
-    "-pix_fmt","yuv420p","-movflags","+faststart",output
-  ],{stdio:"inherit",timeout:180000});
-  if(result.error)throw new Error("ffmpeg spawn error: "+result.error.message);
-  if(result.status!==0)throw new Error("ffmpeg failed: "+result.status);
+  // Capture the *browser's actual on-screen rendering*, including HUD,
+  // instead of canvas.captureStream(), which produced a frozen image on CI.
+  // The runner uses Xvfb at 1280x720 and Chromium is launched in kiosk mode.
+  const before=await page.evaluate(() => ({
+    hidden:document.hidden,
+    demo:window.__forgeMcpCubeApplication?.presentation?.appState,
+    moves:window.__forgeMcpCubeApplication?.presentation?.moveSequence || 0
+  }));
+  console.log("Original startup capture state:",JSON.stringify(before));
+  if(before.hidden || before.demo!=="demo")throw new Error("Demo page not active in the browser window");
+  if(!process.env.DISPLAY)throw new Error("X11 DISPLAY missing; run via xvfb-run");
+  const args=[
+    "-y","-hide_banner","-loglevel","error",
+    "-f","x11grab","-framerate","15","-video_size","1280x720",
+    "-i",process.env.DISPLAY,
+    "-t",String(seconds),"-c:v","libx264","-preset","ultrafast",
+    "-crf","23","-pix_fmt","yuv420p","-movflags","+faststart",output
+  ];
+  const ffmpeg=spawn("ffmpeg",args,{stdio:"inherit"});
+  await new Promise((resolve,reject)=>{
+    ffmpeg.once("error",reject);
+    ffmpeg.once("close",code=>code===0?resolve():reject(new Error("ffmpeg x11grab failed: "+code)));
+  });
+  const after=await page.evaluate(() => ({
+    hidden:document.hidden,
+    demo:window.__forgeMcpCubeApplication?.presentation?.appState,
+    moves:window.__forgeMcpCubeApplication?.presentation?.moveSequence || 0
+  }));
+  console.log("Original startup capture final state:",JSON.stringify(after));
+  if(after.moves<3)throw new Error("Original demo did not advance moves: "+after.moves);
   console.log("Original Cube Chess MP4 recorded: "+output);
   await context.close();
 } finally {
