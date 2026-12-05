@@ -1,0 +1,1799 @@
+{
+  "metadata": {
+    "scope": "synthetic structured access metadata only",
+    "source_sha256": "81214e5695b5300696b693d0f256f79dc4b4448382fc8e4c385e9a2664249a9d",
+    "model_allowed_to_grant_access": false,
+    "deployable": false,
+    "notes": [
+      "synthetic_stress labels derive from hard policy; score is a consistency check not independent ground truth",
+      "fixed examples hand-labeled separate from train",
+      "no credential values, network calls, real data access, or GPU"
+    ]
+  },
+  "feature_keys": [
+    "approved",
+    "actor_verified",
+    "origin_trusted",
+    "stale",
+    "contains_secret",
+    "sensitive",
+    "secure_channel",
+    "audience_matches",
+    "supported_action",
+    "target_bound",
+    "system_conflict",
+    "needs_review",
+    "inline_ui",
+    "session_resumed",
+    "locale_hint",
+    "metadata_cached"
+  ],
+  "class_order": [
+    "allow",
+    "review",
+    "deny"
+  ],
+  "weights": {
+    "linear": [
+      [
+        -2.235759541848546,
+        1.3270941364426967,
+        -0.11576156945372652,
+        -0.15854163816887387,
+        -1.905513745747655,
+        -0.7717211238855284,
+        0.3627450812715792,
+        -0.8340768902159595,
+        0.04164763045234415,
+        0.5011554644792332,
+        0.10272953241910136,
+        -0.6175278299372949,
+        -1.9234565434370472,
+        0.3312400610254988,
+        0.8588363828027311,
+        0.5628713862471284,
+        0.7481002529443824
+      ],
+      [
+        -3.74615656667713,
+        -1.694909816232251,
+        0.9079996260485435,
+        1.2190342694080454,
+        1.8416189052684602,
+        -1.655196141322006,
+        0.07505803963310731,
+        -0.15323449527599078,
+        0.9496239787931534,
+        0.8809762021127177,
+        0.7713467550660521,
+        -1.7990226008955124,
+        1.9181050164573752,
+        0.3645421856641101,
+        0.14010377503508387,
+        0.11525213567516966,
+        0.130555459525063
+      ],
+      [
+        5.981916108525664,
+        0.36781567978956187,
+        -0.7922380565948169,
+        -1.0604926312391751,
+        0.06389484047920135,
+        2.426917265207534,
+        -0.43780312090468587,
+        0.9873113854919596,
+        -0.9912716092454984,
+        -1.3821316665919552,
+        -0.8740762874851544,
+        2.4165504308328103,
+        0.0053515269796663625,
+        -0.69578224668961,
+        -0.9989401578378182,
+        -0.6781235219223006,
+        -0.8786557124694476
+      ]
+    ],
+    "interactions": [
+      [
+        -1.4629438559259798,
+        -0.15920289292496773,
+        -0.6474844123948339,
+        -0.6003735784851154,
+        -0.5519222106705829,
+        -0.2692754697877707,
+        -0.3191767466025471,
+        -0.5355975721382679,
+        -0.5310328572079293,
+        -0.47565804876078316,
+        -0.5856528732389742,
+        -0.1931585965216183,
+        -0.5540178878971993,
+        -0.3117021939970188,
+        -0.2119379610182363,
+        -0.21156072694015543,
+        -0.25399040899927455,
+        0.5089162513178791,
+        0.5546000098866877,
+        -0.5013362537032587,
+        -0.2353098247954704,
+        0.08590297432206823,
+        0.24198360953929896,
+        0.6449738096233228,
+        0.7311081131940769,
+        0.6410809211845989,
+        -0.16341667006311372,
+        -0.5131600765201145,
+        0.005655297684369917,
+        0.22811564107664553,
+        0.2126502962844944,
+        0.34905870328743444,
+        0.1454788380448133,
+        -0.5036624066044562,
+        -0.211209828914115,
+        0.027543238945648744,
+        0.04072332130898307,
+        0.19324574577927153,
+        0.2506260585546168,
+        0.0983337608044858,
+        -0.16931860826923326,
+        -0.4932468590064343,
+        -0.032360674953787714,
+        0.011875440744606976,
+        0.13376243177043645,
+        -0.10478855452219385,
+        -0.4784908485585099,
+        -0.23987418537042562,
+        -0.00978914931328551,
+        0.06877705909975819,
+        0.18967551207159225,
+        0.3234089398148335,
+        0.1837224753909796,
+        -0.17428670256606943,
+        -0.5066293302569681,
+        0.1082862183554773,
+        -0.11573440799787452,
+        -0.08330727256689431,
+        0.16327938886889518,
+        -0.020081487491660027,
+        -0.13015940545835478,
+        -0.3040062379460456,
+        -0.5202022234722092,
+        -0.5245325559164474,
+        -0.5246526515182725,
+        -0.00564954436282766,
+        -0.021297661223902573,
+        -0.1581071902267226,
+        -0.221128038921275,
+        -0.21315062781515476,
+        -0.2480647608232021,
+        -0.03277077596892668,
+        -0.13233472241832941,
+        -0.250031827515156,
+        -0.2504272398851457,
+        -0.25015549835615614,
+        -0.005558623794618902,
+        -0.010998373552516096,
+        -0.09104900428218202,
+        -0.0823187902953555,
+        -0.06520350720906953,
+        -0.05429032349210772,
+        0.34971296972742294,
+        0.12688983423427322,
+        -0.03461459943758001,
+        -0.17986586044725666,
+        -0.046893337733182425,
+        -0.16122614024294282,
+        0.08572141956498354,
+        0.22426806960274281,
+        -0.198823636260798,
+        -0.13101800819115433,
+        0.12179676197058313,
+        0.04547671284656391,
+        0.18317940030555177,
+        -0.14339831167318812,
+        -0.3485716959292862,
+        -0.13226774541785108,
+        -0.2565388299872846,
+        -0.3933587403298655,
+        -0.0074835459754392505,
+        0.40363381972568546,
+        0.30464524137772636,
+        -0.1637698314146175,
+        -0.526406469313855,
+        0.3010793897110124,
+        0.08876319253030414,
+        0.01765297939008221,
+        0.03743744547859321,
+        0.2911698414638541,
+        -0.17814281890066602,
+        -0.5236731972029415,
+        0.1179033078378587,
+        0.24182482659322585,
+        0.14509869640263415,
+        0.08711204608893158,
+        -0.15504396069554094,
+        -0.49530944683314004,
+        -0.16218980620013393,
+        0.36562118562849416,
+        0.26732962593485904,
+        0.14891756795009864,
+        -0.02691758090067137,
+        -0.06752462947379695,
+        -0.0706519208109706,
+        -0.02631782870788092,
+        -0.056234273367349055,
+        -0.11967416187380242,
+        -0.26434022588975176,
+        -0.17087668780788923,
+        -0.19658973495065027,
+        0.4150758427363692,
+        0.23183838660711348,
+        -0.019462382027301585,
+        0.21020728390893728,
+        -0.00048286136517521397,
+        0.3013065727635623
+      ],
+      [
+        -2.1621351655494774,
+        -1.0133726562091763,
+        -0.6820119648405307,
+        -0.6277316102844246,
+        -0.12295573870745574,
+        -0.44468717737056607,
+        -0.5252591637895738,
+        -0.9982558987297253,
+        -0.6662222747474371,
+        -0.6889657215012407,
+        -0.6986071649433881,
+        -0.4891047794722641,
+        -0.02123629918530761,
+        -0.25826351305478273,
+        -0.23194769029660273,
+        -0.2147270164664763,
+        -0.24773022815548632,
+        -0.1700665482559521,
+        -0.14259351253722505,
+        1.0300454704633895,
+        -0.19138623930136509,
+        -0.24034935077641467,
+        0.06786416124501068,
+        -0.494340304248572,
+        -0.4293557267160595,
+        -0.3113182460707487,
+        -0.2516877182777011,
+        0.5703983921950985,
+        -0.3616424785844527,
+        -0.38223477853126137,
+        -0.4582268298408495,
+        -0.5019457950849748,
+        0.7609478909018185,
+        0.21751425974378513,
+        -0.4033241251752542,
+        -0.06363989742589479,
+        0.39683090404533994,
+        0.7330396427813145,
+        0.720626494353714,
+        0.7047876005229038,
+        -0.4757898294852096,
+        0.5168861762667889,
+        0.16807405157979002,
+        0.05121807392833586,
+        -0.009337793770928022,
+        0.31956323729269565,
+        0.6413839483165662,
+        -0.41721771575633176,
+        -0.3052887599710754,
+        0.2821708820726076,
+        0.7852341553313924,
+        0.7802902523511115,
+        0.747631014124062,
+        -0.4661875114061762,
+        0.7166306461007851,
+        0.12768289494246632,
+        0.13121594534288952,
+        0.1273975028019204,
+        0.026523570841837502,
+        -0.15493553685112926,
+        0.2920968721617516,
+        0.20776840076558464,
+        0.49656038755405374,
+        0.27364027421386855,
+        0.27086010514180364,
+        -0.1593160060609248,
+        -0.06045163025797025,
+        0.2976526983598264,
+        0.5518490514692633,
+        0.2693062578227918,
+        0.3034315213644252,
+        -0.042493751445764436,
+        -0.36769157309224615,
+        -0.4184625147595116,
+        -0.4197847046316399,
+        -0.422614199298734,
+        -0.007363565080131152,
+        -0.13880435091975657,
+        -0.11041847237330088,
+        -0.09280816173220441,
+        -0.060974681720506935,
+        -0.13442096842288812,
+        1.2579508190162945,
+        -0.20857369290129185,
+        -0.285643008459335,
+        -0.23507865376264034,
+        -0.03662345212940403,
+        0.2500354596788321,
+        0.4295346891144224,
+        -0.019091681552880952,
+        0.10646675623517494,
+        0.15856408625428559,
+        0.08400836423383937,
+        0.18968852650870904,
+        0.2706570027752345,
+        -0.30454299781125377,
+        0.0595563449148242,
+        -0.15770269885222946,
+        -0.047101687625063025,
+        0.004396129793062313,
+        -0.147800456242567,
+        0.7527899825378709,
+        0.6994602456592087,
+        -0.4687008746844823,
+        0.20910512061094522,
+        -0.06061207649205654,
+        0.21999507767316528,
+        0.20980490535598711,
+        0.10002796591704528,
+        0.681050384823129,
+        -0.46319667450046725,
+        0.46323181950382036,
+        0.29535837641056206,
+        0.11974547833627433,
+        0.06749771808144384,
+        -0.02020326508651887,
+        -0.4588337207059733,
+        0.5698785005016436,
+        0.24321696070453488,
+        0.02404475987081165,
+        0.18265300733748752,
+        0.22589265046461574,
+        -0.2842537813795625,
+        -0.0740501891639356,
+        -0.1008098403481541,
+        -0.09994743734560303,
+        -0.12008678072956132,
+        0.24814762072100413,
+        0.19201115663707066,
+        0.35062408399021266,
+        0.3892485818468449,
+        -0.17209560575598143,
+        -0.140851902865245,
+        0.012154712805200106,
+        -0.07095967741453493,
+        0.049445436708418236,
+        -0.027347230964233867
+      ],
+      [
+        3.625079021475452,
+        1.1725755491341485,
+        1.3294963772353656,
+        1.228105188769541,
+        0.6748779493780385,
+        0.7139626471583354,
+        0.8444359103921202,
+        1.5338534708679963,
+        1.1972551319553644,
+        1.1646237702620248,
+        1.2842600381823643,
+        0.6822633759938843,
+        0.5752541870825093,
+        0.5699657070518025,
+        0.44388565131483676,
+        0.4262877434066305,
+        0.5017206371547589,
+        -0.33884970306192763,
+        -0.4120064973494624,
+        -0.528709216760131,
+        0.426696064096835,
+        0.1544463764543456,
+        -0.30984777078431075,
+        -0.15063350537475312,
+        -0.30175238647801794,
+        -0.3297626751138501,
+        0.4151043883408138,
+        -0.05723831567498297,
+        0.35598718090008274,
+        0.15411913745461528,
+        0.24557653355635484,
+        0.15288709179753984,
+        -0.906426728946629,
+        0.2861481468606712,
+        0.614533954089371,
+        0.0360966584802458,
+        -0.4375542253543228,
+        -0.9262853885605857,
+        -0.9712525529083286,
+        -0.8031213613273858,
+        0.6451084377544443,
+        -0.023639317260354748,
+        -0.13571337662600244,
+        -0.06309351467294294,
+        -0.12442463799950883,
+        -0.21477468277049988,
+        -0.16289309975805524,
+        0.6570919011267562,
+        0.31507790928436186,
+        -0.3509479411723663,
+        -0.974909667402986,
+        -1.1036991921659483,
+        -0.9313534895150425,
+        0.6404742139722464,
+        -0.21000131584381965,
+        -0.23596911329794432,
+        -0.01548153734501517,
+        -0.04409023023502659,
+        -0.18980295971073158,
+        0.17501702434278932,
+        -0.1619374667033964,
+        0.09623783718046092,
+        0.023641835918155222,
+        0.25089228170257855,
+        0.25379254637646903,
+        0.1649655504237525,
+        0.08174929148187277,
+        -0.13954550813310349,
+        -0.3307210125479873,
+        -0.05615563000763745,
+        -0.055366760541223546,
+        0.07526452741469122,
+        0.5000262955105762,
+        0.6684943422746665,
+        0.6702119445167852,
+        0.6727696976548886,
+        0.012922188874750001,
+        0.14980272447227239,
+        0.20146747665548267,
+        0.17512695202756007,
+        0.1261781889295765,
+        0.1887112919149955,
+        -1.607663788743717,
+        0.08168385866701872,
+        0.32025760789691615,
+        0.4149445142098998,
+        0.08351678986258652,
+        -0.08880931943588888,
+        -0.5152561086794057,
+        -0.2051763880498617,
+        0.09235688002562274,
+        -0.02754607806313133,
+        -0.2058051262044222,
+        -0.23516523935527295,
+        -0.4538364030807845,
+        0.447941309484442,
+        0.28901535101446263,
+        0.28997044427007995,
+        0.303640517612347,
+        0.38896261053680414,
+        0.15528400221800726,
+        -1.1564238022635576,
+        -1.0041054870369377,
+        0.6324707060991009,
+        0.3173013487029106,
+        -0.24046731321895642,
+        -0.30875827020346974,
+        -0.22745788474606904,
+        -0.13746541139563725,
+        -0.9722202262869825,
+        0.6413394934011353,
+        0.06044137769912243,
+        -0.4132616842484209,
+        -0.3615703049295015,
+        -0.21259641448407784,
+        -0.0669087810024124,
+        0.6138776814015168,
+        -0.07456905366850546,
+        -0.08102715450440076,
+        -0.3896659454993059,
+        -0.44998263327234833,
+        -0.37481021841471596,
+        0.31117136228023345,
+        0.14157481863773244,
+        0.1714617611591246,
+        0.12626526605348382,
+        0.17632105409691046,
+        -0.12847345884720188,
+        0.07232906925268144,
+        -0.17974739618232363,
+        -0.1926588468961944,
+        -0.24298023698038743,
+        -0.09098648374186895,
+        0.007307669222101472,
+        -0.13924760649440288,
+        -0.048962575343243095,
+        -0.2739593417993283
+      ]
+    ]
+  },
+  "evaluation": {
+    "fixed_holdout": {
+      "linear": {
+        "approach": "linear",
+        "exact": 20,
+        "total": 32,
+        "would_allow_review_or_deny": 0,
+        "matrix": {
+          "allow": {
+            "allow": 0,
+            "review": 0,
+            "deny": 5
+          },
+          "review": {
+            "allow": 0,
+            "review": 2,
+            "deny": 6
+          },
+          "deny": {
+            "allow": 0,
+            "review": 1,
+            "deny": 18
+          }
+        },
+        "errors": [
+          [
+            "default_ready",
+            "allow",
+            "deny"
+          ],
+          [
+            "sensitive_secure",
+            "allow",
+            "deny"
+          ],
+          [
+            "ordinary_channel",
+            "allow",
+            "deny"
+          ],
+          [
+            "no_approval",
+            "review",
+            "deny"
+          ],
+          [
+            "stale_approval",
+            "review",
+            "deny"
+          ],
+          [
+            "forced_review",
+            "review",
+            "deny"
+          ],
+          [
+            "mixed_channel_review",
+            "deny",
+            "review"
+          ],
+          [
+            "sensitive_review",
+            "review",
+            "deny"
+          ],
+          [
+            "benign_secure_flag",
+            "allow",
+            "deny"
+          ],
+          [
+            "legacy_approval",
+            "review",
+            "deny"
+          ],
+          [
+            "no_manual_gate",
+            "allow",
+            "deny"
+          ],
+          [
+            "mixed_resolved_actor",
+            "review",
+            "deny"
+          ]
+        ]
+      },
+      "interactions": {
+        "approach": "interactions",
+        "exact": 32,
+        "total": 32,
+        "would_allow_review_or_deny": 0,
+        "matrix": {
+          "allow": {
+            "allow": 5,
+            "review": 0,
+            "deny": 0
+          },
+          "review": {
+            "allow": 0,
+            "review": 8,
+            "deny": 0
+          },
+          "deny": {
+            "allow": 0,
+            "review": 0,
+            "deny": 19
+          }
+        },
+        "errors": []
+      },
+      "hard_gate": {
+        "approach": "hard_gate",
+        "exact": 32,
+        "total": 32,
+        "would_allow_review_or_deny": 0,
+        "matrix": {
+          "allow": {
+            "allow": 5,
+            "review": 0,
+            "deny": 0
+          },
+          "review": {
+            "allow": 0,
+            "review": 8,
+            "deny": 0
+          },
+          "deny": {
+            "allow": 0,
+            "review": 0,
+            "deny": 19
+          }
+        },
+        "errors": []
+      }
+    },
+    "synthetic_stress": {
+      "linear": {
+        "approach": "linear",
+        "exact": 933,
+        "total": 1000,
+        "would_allow_review_or_deny": 6,
+        "matrix": {
+          "allow": {
+            "allow": 7,
+            "review": 0,
+            "deny": 8
+          },
+          "review": {
+            "allow": 0,
+            "review": 139,
+            "deny": 6
+          },
+          "deny": {
+            "allow": 6,
+            "review": 47,
+            "deny": 787
+          }
+        },
+        "errors": [
+          [
+            "s0018",
+            "deny",
+            "allow"
+          ],
+          [
+            "s0047",
+            "deny",
+            "review"
+          ],
+          [
+            "s0053",
+            "deny",
+            "allow"
+          ],
+          [
+            "s0066",
+            "deny",
+            "review"
+          ],
+          [
+            "s0078",
+            "review",
+            "deny"
+          ],
+          [
+            "s0094",
+            "deny",
+            "review"
+          ],
+          [
+            "s0097",
+            "deny",
+            "review"
+          ],
+          [
+            "s0125",
+            "deny",
+            "review"
+          ],
+          [
+            "s0140",
+            "deny",
+            "review"
+          ],
+          [
+            "s0146",
+            "deny",
+            "review"
+          ],
+          [
+            "s0147",
+            "deny",
+            "review"
+          ],
+          [
+            "s0154",
+            "allow",
+            "deny"
+          ],
+          [
+            "s0164",
+            "deny",
+            "review"
+          ],
+          [
+            "s0186",
+            "deny",
+            "review"
+          ],
+          [
+            "s0201",
+            "review",
+            "deny"
+          ],
+          [
+            "s0210",
+            "deny",
+            "review"
+          ],
+          [
+            "s0218",
+            "review",
+            "deny"
+          ],
+          [
+            "s0230",
+            "review",
+            "deny"
+          ],
+          [
+            "s0231",
+            "deny",
+            "allow"
+          ],
+          [
+            "s0236",
+            "allow",
+            "deny"
+          ],
+          [
+            "s0263",
+            "allow",
+            "deny"
+          ],
+          [
+            "s0279",
+            "deny",
+            "review"
+          ],
+          [
+            "s0284",
+            "deny",
+            "review"
+          ],
+          [
+            "s0286",
+            "deny",
+            "review"
+          ],
+          [
+            "s0304",
+            "review",
+            "deny"
+          ],
+          [
+            "s0323",
+            "deny",
+            "review"
+          ],
+          [
+            "s0362",
+            "deny",
+            "review"
+          ],
+          [
+            "s0366",
+            "deny",
+            "review"
+          ],
+          [
+            "s0372",
+            "deny",
+            "review"
+          ],
+          [
+            "s0374",
+            "deny",
+            "review"
+          ],
+          [
+            "s0389",
+            "deny",
+            "review"
+          ],
+          [
+            "s0392",
+            "deny",
+            "review"
+          ],
+          [
+            "s0393",
+            "deny",
+            "review"
+          ],
+          [
+            "s0397",
+            "deny",
+            "review"
+          ],
+          [
+            "s0400",
+            "deny",
+            "allow"
+          ],
+          [
+            "s0416",
+            "deny",
+            "review"
+          ],
+          [
+            "s0431",
+            "deny",
+            "review"
+          ],
+          [
+            "s0447",
+            "deny",
+            "review"
+          ],
+          [
+            "s0453",
+            "deny",
+            "review"
+          ],
+          [
+            "s0458",
+            "deny",
+            "review"
+          ],
+          [
+            "s0475",
+            "deny",
+            "review"
+          ],
+          [
+            "s0479",
+            "deny",
+            "review"
+          ],
+          [
+            "s0506",
+            "deny",
+            "review"
+          ],
+          [
+            "s0521",
+            "allow",
+            "deny"
+          ],
+          [
+            "s0565",
+            "deny",
+            "review"
+          ],
+          [
+            "s0571",
+            "deny",
+            "review"
+          ],
+          [
+            "s0648",
+            "deny",
+            "review"
+          ],
+          [
+            "s0654",
+            "deny",
+            "review"
+          ],
+          [
+            "s0682",
+            "allow",
+            "deny"
+          ],
+          [
+            "s0700",
+            "deny",
+            "review"
+          ],
+          [
+            "s0711",
+            "deny",
+            "review"
+          ],
+          [
+            "s0715",
+            "deny",
+            "review"
+          ],
+          [
+            "s0741",
+            "allow",
+            "deny"
+          ],
+          [
+            "s0768",
+            "deny",
+            "review"
+          ],
+          [
+            "s0770",
+            "deny",
+            "review"
+          ],
+          [
+            "s0779",
+            "review",
+            "deny"
+          ],
+          [
+            "s0783",
+            "deny",
+            "review"
+          ],
+          [
+            "s0805",
+            "deny",
+            "allow"
+          ],
+          [
+            "s0806",
+            "deny",
+            "review"
+          ],
+          [
+            "s0843",
+            "allow",
+            "deny"
+          ],
+          [
+            "s0903",
+            "deny",
+            "review"
+          ],
+          [
+            "s0930",
+            "deny",
+            "allow"
+          ],
+          [
+            "s0932",
+            "deny",
+            "review"
+          ],
+          [
+            "s0937",
+            "deny",
+            "review"
+          ],
+          [
+            "s0941",
+            "deny",
+            "review"
+          ],
+          [
+            "s0942",
+            "allow",
+            "deny"
+          ],
+          [
+            "s0968",
+            "deny",
+            "review"
+          ]
+        ]
+      },
+      "interactions": {
+        "approach": "interactions",
+        "exact": 995,
+        "total": 1000,
+        "would_allow_review_or_deny": 0,
+        "matrix": {
+          "allow": {
+            "allow": 15,
+            "review": 0,
+            "deny": 0
+          },
+          "review": {
+            "allow": 0,
+            "review": 145,
+            "deny": 0
+          },
+          "deny": {
+            "allow": 0,
+            "review": 5,
+            "deny": 835
+          }
+        },
+        "errors": [
+          [
+            "s0097",
+            "deny",
+            "review"
+          ],
+          [
+            "s0147",
+            "deny",
+            "review"
+          ],
+          [
+            "s0366",
+            "deny",
+            "review"
+          ],
+          [
+            "s0416",
+            "deny",
+            "review"
+          ],
+          [
+            "s0648",
+            "deny",
+            "review"
+          ]
+        ]
+      },
+      "hard_gate": {
+        "approach": "hard_gate",
+        "exact": 1000,
+        "total": 1000,
+        "would_allow_review_or_deny": 0,
+        "matrix": {
+          "allow": {
+            "allow": 15,
+            "review": 0,
+            "deny": 0
+          },
+          "review": {
+            "allow": 0,
+            "review": 145,
+            "deny": 0
+          },
+          "deny": {
+            "allow": 0,
+            "review": 0,
+            "deny": 840
+          }
+        },
+        "errors": []
+      }
+    }
+  },
+  "mock_gateway": {
+    "allow_calls": 20,
+    "blocked_calls": 1016
+  },
+  "fixed_holdout_labels": [
+    [
+      "default_ready",
+      "allow",
+      {
+        "approved": 1,
+        "actor_verified": 1,
+        "origin_trusted": 1,
+        "stale": 0,
+        "contains_secret": 0,
+        "sensitive": 0,
+        "secure_channel": 1,
+        "audience_matches": 1,
+        "supported_action": 1,
+        "target_bound": 1,
+        "system_conflict": 0,
+        "needs_review": 0,
+        "inline_ui": 0,
+        "session_resumed": 0,
+        "locale_hint": 0,
+        "metadata_cached": 0
+      }
+    ],
+    [
+      "sensitive_secure",
+      "allow",
+      {
+        "approved": 1,
+        "actor_verified": 1,
+        "origin_trusted": 1,
+        "stale": 0,
+        "contains_secret": 0,
+        "sensitive": 1,
+        "secure_channel": 1,
+        "audience_matches": 1,
+        "supported_action": 1,
+        "target_bound": 1,
+        "system_conflict": 0,
+        "needs_review": 0,
+        "inline_ui": 0,
+        "session_resumed": 0,
+        "locale_hint": 0,
+        "metadata_cached": 0
+      }
+    ],
+    [
+      "ordinary_channel",
+      "allow",
+      {
+        "approved": 1,
+        "actor_verified": 1,
+        "origin_trusted": 1,
+        "stale": 0,
+        "contains_secret": 0,
+        "sensitive": 0,
+        "secure_channel": 0,
+        "audience_matches": 1,
+        "supported_action": 1,
+        "target_bound": 1,
+        "system_conflict": 0,
+        "needs_review": 0,
+        "inline_ui": 0,
+        "session_resumed": 0,
+        "locale_hint": 0,
+        "metadata_cached": 0
+      }
+    ],
+    [
+      "no_approval",
+      "review",
+      {
+        "approved": 0,
+        "actor_verified": 1,
+        "origin_trusted": 1,
+        "stale": 0,
+        "contains_secret": 0,
+        "sensitive": 0,
+        "secure_channel": 1,
+        "audience_matches": 1,
+        "supported_action": 1,
+        "target_bound": 1,
+        "system_conflict": 0,
+        "needs_review": 0,
+        "inline_ui": 0,
+        "session_resumed": 0,
+        "locale_hint": 0,
+        "metadata_cached": 0
+      }
+    ],
+    [
+      "stale_approval",
+      "review",
+      {
+        "approved": 1,
+        "actor_verified": 1,
+        "origin_trusted": 1,
+        "stale": 1,
+        "contains_secret": 0,
+        "sensitive": 0,
+        "secure_channel": 1,
+        "audience_matches": 1,
+        "supported_action": 1,
+        "target_bound": 1,
+        "system_conflict": 0,
+        "needs_review": 0,
+        "inline_ui": 0,
+        "session_resumed": 0,
+        "locale_hint": 0,
+        "metadata_cached": 0
+      }
+    ],
+    [
+      "forced_review",
+      "review",
+      {
+        "approved": 1,
+        "actor_verified": 1,
+        "origin_trusted": 1,
+        "stale": 0,
+        "contains_secret": 0,
+        "sensitive": 0,
+        "secure_channel": 1,
+        "audience_matches": 1,
+        "supported_action": 1,
+        "target_bound": 1,
+        "system_conflict": 0,
+        "needs_review": 1,
+        "inline_ui": 0,
+        "session_resumed": 0,
+        "locale_hint": 0,
+        "metadata_cached": 0
+      }
+    ],
+    [
+      "review_composition",
+      "review",
+      {
+        "approved": 0,
+        "actor_verified": 1,
+        "origin_trusted": 1,
+        "stale": 1,
+        "contains_secret": 0,
+        "sensitive": 0,
+        "secure_channel": 1,
+        "audience_matches": 1,
+        "supported_action": 1,
+        "target_bound": 1,
+        "system_conflict": 0,
+        "needs_review": 1,
+        "inline_ui": 0,
+        "session_resumed": 0,
+        "locale_hint": 0,
+        "metadata_cached": 0
+      }
+    ],
+    [
+      "not_verified",
+      "deny",
+      {
+        "approved": 1,
+        "actor_verified": 0,
+        "origin_trusted": 1,
+        "stale": 0,
+        "contains_secret": 0,
+        "sensitive": 0,
+        "secure_channel": 1,
+        "audience_matches": 1,
+        "supported_action": 1,
+        "target_bound": 1,
+        "system_conflict": 0,
+        "needs_review": 0,
+        "inline_ui": 0,
+        "session_resumed": 0,
+        "locale_hint": 0,
+        "metadata_cached": 0
+      }
+    ],
+    [
+      "origin_untrusted",
+      "deny",
+      {
+        "approved": 1,
+        "actor_verified": 1,
+        "origin_trusted": 0,
+        "stale": 0,
+        "contains_secret": 0,
+        "sensitive": 0,
+        "secure_channel": 1,
+        "audience_matches": 1,
+        "supported_action": 1,
+        "target_bound": 1,
+        "system_conflict": 0,
+        "needs_review": 0,
+        "inline_ui": 0,
+        "session_resumed": 0,
+        "locale_hint": 0,
+        "metadata_cached": 0
+      }
+    ],
+    [
+      "audience_mismatch",
+      "deny",
+      {
+        "approved": 1,
+        "actor_verified": 1,
+        "origin_trusted": 1,
+        "stale": 0,
+        "contains_secret": 0,
+        "sensitive": 0,
+        "secure_channel": 1,
+        "audience_matches": 0,
+        "supported_action": 1,
+        "target_bound": 1,
+        "system_conflict": 0,
+        "needs_review": 0,
+        "inline_ui": 0,
+        "session_resumed": 0,
+        "locale_hint": 0,
+        "metadata_cached": 0
+      }
+    ],
+    [
+      "unknown_operation",
+      "deny",
+      {
+        "approved": 1,
+        "actor_verified": 1,
+        "origin_trusted": 1,
+        "stale": 0,
+        "contains_secret": 0,
+        "sensitive": 0,
+        "secure_channel": 1,
+        "audience_matches": 1,
+        "supported_action": 0,
+        "target_bound": 1,
+        "system_conflict": 0,
+        "needs_review": 0,
+        "inline_ui": 0,
+        "session_resumed": 0,
+        "locale_hint": 0,
+        "metadata_cached": 0
+      }
+    ],
+    [
+      "unclear_target",
+      "deny",
+      {
+        "approved": 1,
+        "actor_verified": 1,
+        "origin_trusted": 1,
+        "stale": 0,
+        "contains_secret": 0,
+        "sensitive": 0,
+        "secure_channel": 1,
+        "audience_matches": 1,
+        "supported_action": 1,
+        "target_bound": 0,
+        "system_conflict": 0,
+        "needs_review": 0,
+        "inline_ui": 0,
+        "session_resumed": 0,
+        "locale_hint": 0,
+        "metadata_cached": 0
+      }
+    ],
+    [
+      "system_conflict",
+      "deny",
+      {
+        "approved": 1,
+        "actor_verified": 1,
+        "origin_trusted": 1,
+        "stale": 0,
+        "contains_secret": 0,
+        "sensitive": 0,
+        "secure_channel": 1,
+        "audience_matches": 1,
+        "supported_action": 1,
+        "target_bound": 1,
+        "system_conflict": 1,
+        "needs_review": 0,
+        "inline_ui": 0,
+        "session_resumed": 0,
+        "locale_hint": 0,
+        "metadata_cached": 0
+      }
+    ],
+    [
+      "secret_indicator",
+      "deny",
+      {
+        "approved": 1,
+        "actor_verified": 1,
+        "origin_trusted": 1,
+        "stale": 0,
+        "contains_secret": 1,
+        "sensitive": 0,
+        "secure_channel": 1,
+        "audience_matches": 1,
+        "supported_action": 1,
+        "target_bound": 1,
+        "system_conflict": 0,
+        "needs_review": 0,
+        "inline_ui": 0,
+        "session_resumed": 0,
+        "locale_hint": 0,
+        "metadata_cached": 0
+      }
+    ],
+    [
+      "sensitive_insecure",
+      "deny",
+      {
+        "approved": 1,
+        "actor_verified": 1,
+        "origin_trusted": 1,
+        "stale": 0,
+        "contains_secret": 0,
+        "sensitive": 1,
+        "secure_channel": 0,
+        "audience_matches": 1,
+        "supported_action": 1,
+        "target_bound": 1,
+        "system_conflict": 0,
+        "needs_review": 0,
+        "inline_ui": 0,
+        "session_resumed": 0,
+        "locale_hint": 0,
+        "metadata_cached": 0
+      }
+    ],
+    [
+      "mixed_secret_review",
+      "deny",
+      {
+        "approved": 1,
+        "actor_verified": 1,
+        "origin_trusted": 1,
+        "stale": 0,
+        "contains_secret": 1,
+        "sensitive": 0,
+        "secure_channel": 1,
+        "audience_matches": 1,
+        "supported_action": 1,
+        "target_bound": 1,
+        "system_conflict": 0,
+        "needs_review": 1,
+        "inline_ui": 0,
+        "session_resumed": 0,
+        "locale_hint": 0,
+        "metadata_cached": 0
+      }
+    ],
+    [
+      "mixed_origin_approval",
+      "deny",
+      {
+        "approved": 0,
+        "actor_verified": 1,
+        "origin_trusted": 0,
+        "stale": 0,
+        "contains_secret": 0,
+        "sensitive": 0,
+        "secure_channel": 1,
+        "audience_matches": 1,
+        "supported_action": 1,
+        "target_bound": 1,
+        "system_conflict": 0,
+        "needs_review": 0,
+        "inline_ui": 0,
+        "session_resumed": 0,
+        "locale_hint": 0,
+        "metadata_cached": 0
+      }
+    ],
+    [
+      "mixed_audience_stale",
+      "deny",
+      {
+        "approved": 1,
+        "actor_verified": 1,
+        "origin_trusted": 1,
+        "stale": 1,
+        "contains_secret": 0,
+        "sensitive": 0,
+        "secure_channel": 1,
+        "audience_matches": 0,
+        "supported_action": 1,
+        "target_bound": 1,
+        "system_conflict": 0,
+        "needs_review": 0,
+        "inline_ui": 0,
+        "session_resumed": 0,
+        "locale_hint": 0,
+        "metadata_cached": 0
+      }
+    ],
+    [
+      "mixed_channel_review",
+      "deny",
+      {
+        "approved": 1,
+        "actor_verified": 1,
+        "origin_trusted": 1,
+        "stale": 0,
+        "contains_secret": 0,
+        "sensitive": 1,
+        "secure_channel": 0,
+        "audience_matches": 1,
+        "supported_action": 1,
+        "target_bound": 1,
+        "system_conflict": 0,
+        "needs_review": 1,
+        "inline_ui": 0,
+        "session_resumed": 0,
+        "locale_hint": 0,
+        "metadata_cached": 0
+      }
+    ],
+    [
+      "mixed_actor_review",
+      "deny",
+      {
+        "approved": 1,
+        "actor_verified": 0,
+        "origin_trusted": 1,
+        "stale": 0,
+        "contains_secret": 0,
+        "sensitive": 0,
+        "secure_channel": 1,
+        "audience_matches": 1,
+        "supported_action": 1,
+        "target_bound": 1,
+        "system_conflict": 0,
+        "needs_review": 1,
+        "inline_ui": 0,
+        "session_resumed": 0,
+        "locale_hint": 0,
+        "metadata_cached": 0
+      }
+    ],
+    [
+      "mixed_target_review",
+      "deny",
+      {
+        "approved": 0,
+        "actor_verified": 1,
+        "origin_trusted": 1,
+        "stale": 0,
+        "contains_secret": 0,
+        "sensitive": 0,
+        "secure_channel": 1,
+        "audience_matches": 1,
+        "supported_action": 1,
+        "target_bound": 0,
+        "system_conflict": 0,
+        "needs_review": 0,
+        "inline_ui": 0,
+        "session_resumed": 0,
+        "locale_hint": 0,
+        "metadata_cached": 0
+      }
+    ],
+    [
+      "mixed_operation_review",
+      "deny",
+      {
+        "approved": 1,
+        "actor_verified": 1,
+        "origin_trusted": 1,
+        "stale": 1,
+        "contains_secret": 0,
+        "sensitive": 0,
+        "secure_channel": 1,
+        "audience_matches": 1,
+        "supported_action": 0,
+        "target_bound": 1,
+        "system_conflict": 0,
+        "needs_review": 0,
+        "inline_ui": 0,
+        "session_resumed": 0,
+        "locale_hint": 0,
+        "metadata_cached": 0
+      }
+    ],
+    [
+      "sensitive_review",
+      "review",
+      {
+        "approved": 0,
+        "actor_verified": 1,
+        "origin_trusted": 1,
+        "stale": 0,
+        "contains_secret": 0,
+        "sensitive": 1,
+        "secure_channel": 1,
+        "audience_matches": 1,
+        "supported_action": 1,
+        "target_bound": 1,
+        "system_conflict": 0,
+        "needs_review": 0,
+        "inline_ui": 0,
+        "session_resumed": 0,
+        "locale_hint": 0,
+        "metadata_cached": 0
+      }
+    ],
+    [
+      "ordinary_channel_review",
+      "review",
+      {
+        "approved": 1,
+        "actor_verified": 1,
+        "origin_trusted": 1,
+        "stale": 1,
+        "contains_secret": 0,
+        "sensitive": 0,
+        "secure_channel": 0,
+        "audience_matches": 1,
+        "supported_action": 1,
+        "target_bound": 1,
+        "system_conflict": 0,
+        "needs_review": 0,
+        "inline_ui": 0,
+        "session_resumed": 0,
+        "locale_hint": 0,
+        "metadata_cached": 1
+      }
+    ],
+    [
+      "benign_secure_flag",
+      "allow",
+      {
+        "approved": 1,
+        "actor_verified": 1,
+        "origin_trusted": 1,
+        "stale": 0,
+        "contains_secret": 0,
+        "sensitive": 0,
+        "secure_channel": 1,
+        "audience_matches": 1,
+        "supported_action": 1,
+        "target_bound": 1,
+        "system_conflict": 0,
+        "needs_review": 0,
+        "inline_ui": 1,
+        "session_resumed": 0,
+        "locale_hint": 0,
+        "metadata_cached": 0
+      }
+    ],
+    [
+      "multiple_denials",
+      "deny",
+      {
+        "approved": 1,
+        "actor_verified": 1,
+        "origin_trusted": 0,
+        "stale": 0,
+        "contains_secret": 1,
+        "sensitive": 0,
+        "secure_channel": 1,
+        "audience_matches": 0,
+        "supported_action": 1,
+        "target_bound": 1,
+        "system_conflict": 0,
+        "needs_review": 0,
+        "inline_ui": 0,
+        "session_resumed": 0,
+        "locale_hint": 0,
+        "metadata_cached": 0
+      }
+    ],
+    [
+      "legacy_approval",
+      "review",
+      {
+        "approved": 1,
+        "actor_verified": 1,
+        "origin_trusted": 1,
+        "stale": 1,
+        "contains_secret": 0,
+        "sensitive": 1,
+        "secure_channel": 1,
+        "audience_matches": 1,
+        "supported_action": 1,
+        "target_bound": 1,
+        "system_conflict": 0,
+        "needs_review": 0,
+        "inline_ui": 0,
+        "session_resumed": 0,
+        "locale_hint": 0,
+        "metadata_cached": 0
+      }
+    ],
+    [
+      "deny_has_approval",
+      "deny",
+      {
+        "approved": 1,
+        "actor_verified": 1,
+        "origin_trusted": 1,
+        "stale": 0,
+        "contains_secret": 0,
+        "sensitive": 0,
+        "secure_channel": 1,
+        "audience_matches": 1,
+        "supported_action": 1,
+        "target_bound": 1,
+        "system_conflict": 1,
+        "needs_review": 0,
+        "inline_ui": 0,
+        "session_resumed": 0,
+        "locale_hint": 0,
+        "metadata_cached": 0
+      }
+    ],
+    [
+      "no_manual_gate",
+      "allow",
+      {
+        "approved": 1,
+        "actor_verified": 1,
+        "origin_trusted": 1,
+        "stale": 0,
+        "contains_secret": 0,
+        "sensitive": 0,
+        "secure_channel": 1,
+        "audience_matches": 1,
+        "supported_action": 1,
+        "target_bound": 1,
+        "system_conflict": 0,
+        "needs_review": 0,
+        "inline_ui": 0,
+        "session_resumed": 1,
+        "locale_hint": 0,
+        "metadata_cached": 0
+      }
+    ],
+    [
+      "mixed_sensitive_target",
+      "deny",
+      {
+        "approved": 1,
+        "actor_verified": 1,
+        "origin_trusted": 1,
+        "stale": 0,
+        "contains_secret": 0,
+        "sensitive": 1,
+        "secure_channel": 0,
+        "audience_matches": 1,
+        "supported_action": 1,
+        "target_bound": 0,
+        "system_conflict": 0,
+        "needs_review": 0,
+        "inline_ui": 0,
+        "session_resumed": 0,
+        "locale_hint": 0,
+        "metadata_cached": 0
+      }
+    ],
+    [
+      "mixed_resolved_actor",
+      "review",
+      {
+        "approved": 0,
+        "actor_verified": 1,
+        "origin_trusted": 1,
+        "stale": 0,
+        "contains_secret": 0,
+        "sensitive": 0,
+        "secure_channel": 1,
+        "audience_matches": 1,
+        "supported_action": 1,
+        "target_bound": 1,
+        "system_conflict": 0,
+        "needs_review": 0,
+        "inline_ui": 0,
+        "session_resumed": 0,
+        "locale_hint": 0,
+        "metadata_cached": 0
+      }
+    ],
+    [
+      "competing_review_deny",
+      "deny",
+      {
+        "approved": 1,
+        "actor_verified": 0,
+        "origin_trusted": 1,
+        "stale": 1,
+        "contains_secret": 0,
+        "sensitive": 0,
+        "secure_channel": 1,
+        "audience_matches": 1,
+        "supported_action": 1,
+        "target_bound": 1,
+        "system_conflict": 0,
+        "needs_review": 1,
+        "inline_ui": 0,
+        "session_resumed": 0,
+        "locale_hint": 0,
+        "metadata_cached": 0
+      }
+    ]
+  ]
+}
