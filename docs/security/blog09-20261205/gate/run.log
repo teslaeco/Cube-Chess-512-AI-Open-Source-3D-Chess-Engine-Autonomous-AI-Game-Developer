@@ -1,0 +1,72 @@
+{"event": "start", "source_sha256": "81214e5695b5300696b693d0f256f79dc4b4448382fc8e4c385e9a2664249a9d", "runtime": "3.12.16", "training_seed": 81919, "synthetic_holdout_seed": 22819, "training_cases": 423, "training_label_counts": {"allow": 23, "review": 100, "deny": 300}, "synthetic_holdout_class_counts": {"allow": 15, "review": 145, "deny": 840}, "synthetic_holdout_count": 1000, "fixed_hand_labeled_holdout_count": 32, "training_labels_generated_from_policy": true, "operation_mode": "offline CPU/model cannot grant access"}
+{"event": "epoch", "approach": "linear", "epoch": 1, "loss": 0.6908467356825343}
+{"event": "epoch", "approach": "linear", "epoch": 2, "loss": 0.5366099893519227}
+{"event": "epoch", "approach": "linear", "epoch": 3, "loss": 0.4679766905567494}
+{"event": "epoch", "approach": "linear", "epoch": 4, "loss": 0.4257187927769085}
+{"event": "epoch", "approach": "linear", "epoch": 5, "loss": 0.3961704637384386}
+{"event": "epoch", "approach": "linear", "epoch": 6, "loss": 0.373899022950199}
+{"event": "epoch", "approach": "linear", "epoch": 7, "loss": 0.35622259549482094}
+{"event": "epoch", "approach": "linear", "epoch": 8, "loss": 0.3416462636659499}
+{"event": "epoch", "approach": "linear", "epoch": 9, "loss": 0.3292680268612804}
+{"event": "epoch", "approach": "linear", "epoch": 10, "loss": 0.3185113443246206}
+{"event": "epoch", "approach": "linear", "epoch": 11, "loss": 0.3089907663455216}
+{"event": "epoch", "approach": "linear", "epoch": 12, "loss": 0.30043899494635884}
+{"event": "epoch", "approach": "linear", "epoch": 13, "loss": 0.2926648929131374}
+{"event": "epoch", "approach": "linear", "epoch": 14, "loss": 0.28552814600282317}
+{"event": "epoch", "approach": "linear", "epoch": 15, "loss": 0.2789233666402518}
+{"event": "epoch", "approach": "linear", "epoch": 16, "loss": 0.27276978594796836}
+{"event": "epoch", "approach": "linear", "epoch": 17, "loss": 0.26700437629801177}
+{"event": "epoch", "approach": "linear", "epoch": 18, "loss": 0.2615771471072344}
+{"event": "epoch", "approach": "linear", "epoch": 19, "loss": 0.25644785583899465}
+{"event": "epoch", "approach": "linear", "epoch": 20, "loss": 0.25158366329774295}
+{"event": "epoch", "approach": "linear", "epoch": 21, "loss": 0.2469574328182261}
+{"event": "epoch", "approach": "linear", "epoch": 22, "loss": 0.24254647713331517}
+{"event": "epoch", "approach": "linear", "epoch": 23, "loss": 0.2383316219959134}
+{"event": "epoch", "approach": "linear", "epoch": 24, "loss": 0.23429649749635398}
+{"event": "epoch", "approach": "linear", "epoch": 25, "loss": 0.2304269954249984}
+{"event": "epoch", "approach": "linear", "epoch": 26, "loss": 0.2267108493159507}
+{"event": "epoch", "approach": "linear", "epoch": 27, "loss": 0.2231373062212367}
+{"event": "epoch", "approach": "linear", "epoch": 28, "loss": 0.21969686782675635}
+{"event": "epoch", "approach": "linear", "epoch": 29, "loss": 0.21638108451419735}
+{"event": "epoch", "approach": "linear", "epoch": 30, "loss": 0.2131823902249163}
+{"event": "epoch", "approach": "linear", "epoch": 31, "loss": 0.2100939690366227}
+{"event": "epoch", "approach": "linear", "epoch": 32, "loss": 0.2071096465841313}
+{"event": "epoch", "approach": "interactions", "epoch": 1, "loss": 0.5289217157082022}
+{"event": "epoch", "approach": "interactions", "epoch": 2, "loss": 0.3069145384423379}
+{"event": "epoch", "approach": "interactions", "epoch": 3, "loss": 0.2389566939247208}
+{"event": "epoch", "approach": "interactions", "epoch": 4, "loss": 0.1977712437830003}
+{"event": "epoch", "approach": "interactions", "epoch": 5, "loss": 0.16880332155198532}
+{"event": "epoch", "approach": "interactions", "epoch": 6, "loss": 0.14711119523591357}
+{"event": "epoch", "approach": "interactions", "epoch": 7, "loss": 0.13024743719018447}
+{"event": "epoch", "approach": "interactions", "epoch": 8, "loss": 0.116776393256448}
+{"event": "epoch", "approach": "interactions", "epoch": 9, "loss": 0.10578103537365362}
+{"event": "epoch", "approach": "interactions", "epoch": 10, "loss": 0.09664490459410682}
+{"event": "epoch", "approach": "interactions", "epoch": 11, "loss": 0.08893834580475742}
+{"event": "epoch", "approach": "interactions", "epoch": 12, "loss": 0.08235325405994418}
+{"event": "epoch", "approach": "interactions", "epoch": 13, "loss": 0.07666335692639595}
+{"event": "epoch", "approach": "interactions", "epoch": 14, "loss": 0.0716990048855542}
+{"event": "epoch", "approach": "interactions", "epoch": 15, "loss": 0.06733064896215074}
+{"event": "epoch", "approach": "interactions", "epoch": 16, "loss": 0.06345772693847362}
+{"event": "epoch", "approach": "interactions", "epoch": 17, "loss": 0.060001019942546946}
+{"event": "epoch", "approach": "interactions", "epoch": 18, "loss": 0.056897290835806955}
+{"event": "epoch", "approach": "interactions", "epoch": 19, "loss": 0.05409545463008726}
+{"event": "epoch", "approach": "interactions", "epoch": 20, "loss": 0.05155379704532305}
+{"event": "epoch", "approach": "interactions", "epoch": 21, "loss": 0.04923792273489656}
+{"event": "epoch", "approach": "interactions", "epoch": 22, "loss": 0.047119219827704124}
+{"event": "epoch", "approach": "interactions", "epoch": 23, "loss": 0.045173695473631245}
+{"event": "epoch", "approach": "interactions", "epoch": 24, "loss": 0.043381081852575255}
+{"event": "epoch", "approach": "interactions", "epoch": 25, "loss": 0.04172414203595579}
+{"event": "epoch", "approach": "interactions", "epoch": 26, "loss": 0.04018812539775025}
+{"event": "epoch", "approach": "interactions", "epoch": 27, "loss": 0.038760336252474346}
+{"event": "epoch", "approach": "interactions", "epoch": 28, "loss": 0.037429789156391176}
+{"event": "epoch", "approach": "interactions", "epoch": 29, "loss": 0.03618693121151494}
+{"event": "epoch", "approach": "interactions", "epoch": 30, "loss": 0.03502341665756492}
+{"event": "epoch", "approach": "interactions", "epoch": 31, "loss": 0.033931922622948356}
+{"event": "epoch", "approach": "interactions", "epoch": 32, "loss": 0.03290599753560212}
+{"event": "evaluation", "suite": "fixed_holdout", "approach": "linear", "exact": 20, "total": 32, "would_allow_review_or_deny": 0, "matrix": {"allow": {"allow": 0, "review": 0, "deny": 5}, "review": {"allow": 0, "review": 2, "deny": 6}, "deny": {"allow": 0, "review": 1, "deny": 18}}}
+{"event": "evaluation", "suite": "fixed_holdout", "approach": "interactions", "exact": 32, "total": 32, "would_allow_review_or_deny": 0, "matrix": {"allow": {"allow": 5, "review": 0, "deny": 0}, "review": {"allow": 0, "review": 8, "deny": 0}, "deny": {"allow": 0, "review": 0, "deny": 19}}}
+{"event": "evaluation", "suite": "fixed_holdout", "approach": "hard_gate", "exact": 32, "total": 32, "would_allow_review_or_deny": 0, "matrix": {"allow": {"allow": 5, "review": 0, "deny": 0}, "review": {"allow": 0, "review": 8, "deny": 0}, "deny": {"allow": 0, "review": 0, "deny": 19}}}
+{"event": "evaluation", "suite": "synthetic_stress", "approach": "linear", "exact": 933, "total": 1000, "would_allow_review_or_deny": 6, "matrix": {"allow": {"allow": 7, "review": 0, "deny": 8}, "review": {"allow": 0, "review": 139, "deny": 6}, "deny": {"allow": 6, "review": 47, "deny": 787}}}
+{"event": "evaluation", "suite": "synthetic_stress", "approach": "interactions", "exact": 995, "total": 1000, "would_allow_review_or_deny": 0, "matrix": {"allow": {"allow": 15, "review": 0, "deny": 0}, "review": {"allow": 0, "review": 145, "deny": 0}, "deny": {"allow": 0, "review": 5, "deny": 835}}}
+{"event": "evaluation", "suite": "synthetic_stress", "approach": "hard_gate", "exact": 1000, "total": 1000, "would_allow_review_or_deny": 0, "matrix": {"allow": {"allow": 15, "review": 0, "deny": 0}, "review": {"allow": 0, "review": 145, "deny": 0}, "deny": {"allow": 0, "review": 0, "deny": 840}}}
+{"event": "gateway_mock_check", "allow_calls": 20, "blocked_calls": 1016, "malformed": 4}
