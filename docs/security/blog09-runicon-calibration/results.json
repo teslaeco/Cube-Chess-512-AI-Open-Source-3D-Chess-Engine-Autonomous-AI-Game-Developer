@@ -1,0 +1,52 @@
+{
+  "holdout": {
+    "n": 1200,
+    "models": {
+      "roundSingle": {
+        "exact": 260,
+        "legalWrong": 443
+      },
+      "globalSingle": {
+        "exact": 209,
+        "legalWrong": 466
+      },
+      "calibratedSingle": {
+        "exact": 780,
+        "legalWrong": 85
+      },
+      "roundDouble": {
+        "exact": 290,
+        "legalWrong": 475
+      },
+      "calibratedDouble": {
+        "exact": 1016,
+        "legalWrong": 33
+      }
+    }
+  },
+  "stress": {
+    "n": 1200,
+    "models": {
+      "roundSingle": {
+        "exact": 37,
+        "legalWrong": 459
+      },
+      "globalSingle": {
+        "exact": 37,
+        "legalWrong": 478
+      },
+      "calibratedSingle": {
+        "exact": 341,
+        "legalWrong": 216
+      },
+      "roundDouble": {
+        "exact": 43,
+        "legalWrong": 532
+      },
+      "calibratedDouble": {
+        "exact": 520,
+        "legalWrong": 167
+      }
+    }
+  }
+}
