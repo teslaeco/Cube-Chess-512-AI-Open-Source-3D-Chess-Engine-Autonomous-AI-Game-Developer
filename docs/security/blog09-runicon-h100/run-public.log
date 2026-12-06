@@ -1,0 +1,37 @@
+2026-12-06T01:00:59.978569238Z ==========
+2026-12-06T01:00:59.978612979Z == CUDA ==
+2026-12-06T01:00:59.978835246Z ==========
+2026-12-06T01:00:59.986429050Z CUDA Version 12.8.1
+2026-12-06T01:00:59.989604944Z Container image Copyright (c) 2016-2023, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+2026-12-06T01:00:59.992062685Z This container image and its contents are governed by the NVIDIA Deep Learning Container License.
+2026-12-06T01:00:59.992072008Z By pulling and using the container, you accept the terms and conditions of this license:
+2026-12-06T01:00:59.992080598Z https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license
+2026-12-06T01:00:59.992095402Z A copy of this license is made available in this container at /NGC-DL-CONTAINER-LICENSE for your convenience.
+2026-12-06T01:01:00.025043351Z /usr/bin/runpodctl
+2026-12-06T01:01:00.246240163Z Error: unknown command "pod" for "runpodctl"
+2026-12-06T01:01:00.246306189Z Run 'runpodctl --help' for usage.
+2026-12-06T01:01:00.246318773Z Error: unknown command "pod" for "runpodctl"
+2026-12-06T01:01:04.191034309Z {"baseline_last": 0.2084886133670807, "device": "NVIDIA H100 PCIe", "event": "start", "holdout_count": 32768, "holdout_seed": 386135, "nvidia": "NVIDIA H100 PCIe, [GPU identifier removed], 81559 MiB", "seed": 86135, "source_sha": "bc564f2c5536f34c2ff6ebee5d729d992d7a43edcb4384d8642a49c06d021b25", "torch": "2.8.0+cu128", "train_seed": 86136, "untrained": 1.0043278932571411}
+2026-12-06T01:01:34.273574604Z /tmp/runicon.py:38: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+2026-12-06T01:01:34.273665881Z Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:835.)
+2026-12-06T01:01:34.273679302Z   emit(event="progress",cuda_span_s=round(r,3),wall_s=round(time.monotonic()-t,3),steps=i,loss=float(loss),peak_vram_bytes=torch.cuda.max_memory_allocated());last=r
+2026-12-06T01:01:34.274540290Z {"cuda_span_s": 30.057, "event": "progress", "loss": 0.003869452979415655, "peak_vram_bytes": 107128320, "steps": 8992, "wall_s": 30.081}
+2026-12-06T01:02:04.390563279Z {"cuda_span_s": 60.146, "event": "progress", "loss": 0.003859079210087657, "peak_vram_bytes": 107128320, "steps": 18368, "wall_s": 60.198}
+2026-12-06T01:02:34.482485161Z {"cuda_span_s": 90.205, "event": "progress", "loss": 0.003752437885850668, "peak_vram_bytes": 107128320, "steps": 27776, "wall_s": 90.283}
+2026-12-06T01:03:04.590736356Z {"cuda_span_s": 120.287, "event": "progress", "loss": 0.0038008964620530605, "peak_vram_bytes": 107128320, "steps": 36800, "wall_s": 120.399}
+2026-12-06T01:03:34.714549095Z {"cuda_span_s": 150.387, "event": "progress", "loss": 0.003747464856132865, "peak_vram_bytes": 107128320, "steps": 45184, "wall_s": 150.522}
+2026-12-06T01:04:04.786512594Z {"cuda_span_s": 180.433, "event": "progress", "loss": 0.003693336620926857, "peak_vram_bytes": 107128320, "steps": 54144, "wall_s": 180.594}
+2026-12-06T01:04:34.855483564Z {"cuda_span_s": 210.476, "event": "progress", "loss": 0.0037437330465763807, "peak_vram_bytes": 107128320, "steps": 62816, "wall_s": 210.663}
+2026-12-06T01:05:04.920591559Z {"cuda_span_s": 240.516, "event": "progress", "loss": 0.003736890386790037, "peak_vram_bytes": 107128320, "steps": 71712, "wall_s": 240.728}
+2026-12-06T01:05:34.954184512Z {"cuda_span_s": 270.525, "event": "progress", "loss": 0.003703705733641982, "peak_vram_bytes": 107128320, "steps": 79616, "wall_s": 270.762}
+2026-12-06T01:06:05.049597052Z {"cuda_span_s": 300.597, "event": "progress", "loss": 0.003829923225566745, "peak_vram_bytes": 107128320, "steps": 87328, "wall_s": 300.857}
+2026-12-06T01:06:35.149978402Z {"cuda_span_s": 330.673, "event": "progress", "loss": 0.0038109072484076023, "peak_vram_bytes": 107128320, "steps": 96224, "wall_s": 330.958}
+2026-12-06T01:07:05.197952188Z {"cuda_span_s": 360.694, "event": "progress", "loss": 0.0037256749346852303, "peak_vram_bytes": 107128320, "steps": 105312, "wall_s": 361.006}
+2026-12-06T01:07:35.299325454Z {"cuda_span_s": 390.771, "event": "progress", "loss": 0.003712722798809409, "peak_vram_bytes": 107128320, "steps": 113536, "wall_s": 391.107}
+2026-12-06T01:08:05.423849075Z {"cuda_span_s": 420.871, "event": "progress", "loss": 0.0037498667370527983, "peak_vram_bytes": 107128320, "steps": 122464, "wall_s": 421.232}
+2026-12-06T01:08:35.494474920Z {"cuda_span_s": 450.918, "event": "progress", "loss": 0.003638420719653368, "peak_vram_bytes": 107128320, "steps": 131360, "wall_s": 451.303}
+2026-12-06T01:09:05.612913443Z {"cuda_span_s": 481.011, "event": "progress", "loss": 0.0037167235277593136, "peak_vram_bytes": 107128320, "steps": 140704, "wall_s": 481.421}
+2026-12-06T01:09:35.716900362Z {"cuda_span_s": 511.089, "event": "progress", "loss": 0.0037059027235955, "peak_vram_bytes": 107128320, "steps": 149472, "wall_s": 511.525}
+2026-12-06T01:10:05.768148689Z {"cuda_span_s": 541.115, "event": "progress", "loss": 0.0037237657234072685, "peak_vram_bytes": 107128320, "steps": 158656, "wall_s": 541.576}
+2026-12-06T01:10:35.870775096Z {"cuda_span_s": 571.192, "event": "progress", "loss": 0.0037284698337316513, "peak_vram_bytes": 107128320, "steps": 168000, "wall_s": 571.679}
+2026-12-06T01:11:04.923069311Z {"baseline_linear": 0.11315557360649109, "checkpoint_sha256": "c58f47062d3aef0aa540f42402df6ab3825ccfa375375100e2b1b86946caef8c", "cuda_span_s": 600.02, "event": "done", "p95_endpoint": 0.17211304605007172, "peak_vram_bytes": 142633472, "rmse_endpoint": 0.10600985586643219, "steps": 176608, "training_samples": 723386368, "wall_s": 600.546}
