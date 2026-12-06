@@ -1,0 +1,29 @@
+{
+  "started_utc": "2026-12-06T01:01:04.191034309Z",
+  "done_utc": "2026-12-06T01:11:04.923069311Z",
+  "training": {
+    "baseline_last": 0.2084886133670807,
+    "device": "NVIDIA H100 PCIe",
+    "event": "start",
+    "holdout_count": 32768,
+    "holdout_seed": 386135,
+    "nvidia": "NVIDIA H100 PCIe, [GPU identifier removed], 81559 MiB",
+    "seed": 86135,
+    "source_sha": "bc564f2c5536f34c2ff6ebee5d729d992d7a43edcb4384d8642a49c06d021b25",
+    "torch": "2.8.0+cu128",
+    "train_seed": 86136,
+    "untrained": 1.0043278932571411
+  },
+  "result": {
+    "baseline_linear": 0.11315557360649109,
+    "checkpoint_sha256": "c58f47062d3aef0aa540f42402df6ab3825ccfa375375100e2b1b86946caef8c",
+    "cuda_span_s": 600.02,
+    "event": "done",
+    "p95_endpoint": 0.17211304605007172,
+    "peak_vram_bytes": 142633472,
+    "rmse_endpoint": 0.10600985586643219,
+    "steps": 176608,
+    "training_samples": 723386368,
+    "wall_s": 600.546
+  }
+}
